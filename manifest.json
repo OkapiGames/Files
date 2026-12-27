@@ -1,0 +1,15 @@
+{
+  "name": "Okapi Files",
+  "short_name": "Okapi Files",
+  "description": "Documenti segreti, il suo cibo preferito.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b2f37",
+  "theme_color": "#1b2f37",
+  "icons": [
+    {"src": "icona.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icona.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
