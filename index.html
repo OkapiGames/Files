@@ -219,7 +219,7 @@ function pieceMoves(s,c,m){var b=s.b,x=b[c],z=isZ(x),r=c/6|0,k=c%6,i,seen={};
   function step(e){for(var i=0;i<4;i++)go(r+DIR[i][0],k+DIR[i][1],e)}
   function act(ty,e){var i,j,l;
     if(ty==1)for(i=0;i<4;i++)for(l=1;l<3;l++)go(r+l*DIR[i][0],k+l*DIR[i][1],e);
-    else if(ty==2)for(i=0;i<4;i++)go(r+3*DIR[i][0],k+3*DIR[i][1],e);
+    else if(ty==2){step(e);for(i=0;i<4;i++)go(r+3*DIR[i][0],k+3*DIR[i][1],e)}
     else if(ty==3||ty==14)for(i=0;i<4;i++)for(l=1;l<3;l++)go(r+l*DG[i][0],k+l*DG[i][1],e);
     else if(ty==5){for(i=-2;i<3;i++)for(j=-2;j<3;j++)if(Math.abs(i*j)==2)go(r+i,k+j,e)}
     else if(ty==7||ty==11)for(i=0;i<8;i++)go(r+ALL8[i][0],k+ALL8[i][1],e);
@@ -298,7 +298,7 @@ function think(s,depth,ms,slip){var all=mix(moves(s));if(all.length==1)return al
 {
 const $=i=>document.getElementById(i);
 const N=['','Rettiliano','Plutoniano','Venusiano','Mutaforma','Marziano','Saturniano','Blob','Grigio','Contadino','Pedina bianca','Uomo in Nero','Auto Nera','Squadra Recupero','Detective','','','','','','Okapi'];
-const HOW=['','Fino a 2 dritto, può saltare','Esattamente 3 dritto, salta','Fino a 2 in diagonale, può saltare','1 dritto, oppure la mossa di un pezzo accanto','A L, come il cavallo degli scacchi, salta','1 dritto. Dal bordo può rientrare dal lato opposto','1 casella in ogni direzione','1 dritto, è l\'unico che può eliminare gli agenti','1 dritto. È un umano: a bordo non conta','1 dritto, più le mosse che ha imparato','1 casella in ogni direzione','Fino a 3 dritto, non salta','1 dritto. Da accanto cattura chi è a bordo','Fino a 2 in diagonale, scavalca. Chiude i fascicoli anche da accanto'];
+const HOW=['','Fino a 2 dritto, può saltare','1 dritto, oppure salta di 3 dritto','Fino a 2 in diagonale, può saltare','1 dritto, oppure la mossa di un pezzo accanto','A L, come il cavallo degli scacchi, salta','1 dritto. Dal bordo può rientrare dal lato opposto','1 casella in ogni direzione','1 dritto, è l\'unico che può eliminare gli agenti','1 dritto. È un umano: a bordo non conta','1 dritto, più le mosse che ha imparato','1 casella in ogni direzione','Fino a 3 dritto, non salta','1 dritto. Da accanto cattura chi è a bordo','Fino a 2 in diagonale, scavalca. Chiude i fascicoli anche da accanto'];
 const SHORT=x=>S&&S.ph==1&&x>10&&x<15?'Nella caccia gli agenti fanno tutti 1 dritto':HOW[x];
 const il=x=>x==11||x==12?"l'"+N[x]:x==20?"l'Okapi":x==13?'la '+N[x]:x==10?'la pedina bianca':'il '+N[x];
 const Il=x=>{const t=il(x);return t[0].toUpperCase()+t.slice(1)};
